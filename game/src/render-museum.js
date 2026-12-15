@@ -140,6 +140,108 @@ function plaque(c, s, cx, cy, bg, fg, size = 15) {
   text(c, s, cx, cy + 1, size, fg, "center", 900);
 }
 
+// Vera portrait chip: plum disc, dark bun + sweep, red dress, gold paintbrush —
+// the rival has a face beside her scoreline, distinct even shrunk to the sheet.
+function veraChip(c, cx, cy, r) {
+  c.save();
+  c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.clip();
+  c.fillStyle = "#f3d3c0"; c.fillRect(cx - r, cy - r, r * 2, r * 2);
+  c.fillStyle = RED; // dress shoulders
+  c.beginPath(); c.ellipse(cx, cy + r * 1.05, r * 0.78, r * 0.62, 0, Math.PI, 0); c.fill();
+  c.fillStyle = "#fff6dd"; // collar V
+  c.beginPath(); c.moveTo(cx - r * 0.3, cy + r * 0.52); c.lineTo(cx + r * 0.3, cy + r * 0.52);
+  c.lineTo(cx, cy + r * 0.92); c.closePath(); c.fill();
+  c.fillStyle = "#f2c49b"; // face
+  c.beginPath(); c.ellipse(cx, cy + r * 0.08, r * 0.46, r * 0.56, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "#2e2233"; // bun + hair sweep + side curls
+  c.beginPath(); c.arc(cx, cy - r * 0.72, r * 0.3, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.arc(cx, cy - r * 0.18, r * 0.52, Math.PI * 0.95, Math.PI * 2.05); c.fill();
+  c.beginPath(); c.ellipse(cx, cy - r * 0.42, r * 0.46, r * 0.24, 0, 0, Math.PI * 2); c.fill();
+  for (const sx of [-1, 1]) {
+    c.beginPath(); c.arc(cx + sx * r * 0.5, cy + r * 0.22, r * 0.17, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(cx + sx * r * 0.5, cy + r * 0.52, r * 0.13, 0, Math.PI * 2); c.fill();
+  }
+  c.fillStyle = "#f2c14e"; // hair star + earrings
+  c.beginPath(); c.arc(cx + r * 0.34, cy - r * 0.55, r * 0.11, 0, Math.PI * 2); c.fill();
+  for (const sx of [-1, 1]) { c.beginPath(); c.arc(cx + sx * r * 0.52, cy + r * 0.42, r * 0.08, 0, Math.PI * 2); c.fill(); }
+  c.fillStyle = "#2e2233"; // eyes + brows
+  for (const sx of [-1, 1]) {
+    c.beginPath(); c.ellipse(cx + sx * r * 0.19, cy + r * 0.1, r * 0.075, r * 0.1, 0, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "#2e2233"; c.lineWidth = Math.max(1.4, r * 0.09); c.lineCap = "round";
+    c.beginPath(); c.arc(cx + sx * r * 0.19, cy + r * 0.02, r * 0.14, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+  }
+  c.fillStyle = "rgba(232,106,140,0.6)"; // cheeks
+  for (const sx of [-1, 1]) { c.beginPath(); c.ellipse(cx + sx * r * 0.3, cy + r * 0.3, r * 0.13, r * 0.08, 0, 0, Math.PI * 2); c.fill(); }
+  c.strokeStyle = "#b03a5e"; c.lineWidth = Math.max(1.6, r * 0.11); // knowing smile
+  c.beginPath(); c.arc(cx, cy + r * 0.3, r * 0.2, Math.PI * 0.2, Math.PI * 0.8); c.stroke();
+  // Paintbrush held diagonal across the disc corner: handle, ferrule, red-loaded tip.
+  c.strokeStyle = "#8a5a2b"; c.lineWidth = r * 0.17; c.lineCap = "round";
+  c.beginPath(); c.moveTo(cx + r * 0.88, cy + r * 0.95); c.lineTo(cx + r * 0.42, cy + r * 0.4); c.stroke();
+  c.strokeStyle = "#d9a441"; c.lineWidth = r * 0.2;
+  c.beginPath(); c.moveTo(cx + r * 0.42, cy + r * 0.4); c.lineTo(cx + r * 0.3, cy + r * 0.27); c.stroke();
+  c.fillStyle = RED;
+  c.beginPath(); c.moveTo(cx + r * 0.3, cy + r * 0.27); c.lineTo(cx + r * 0.08, cy + r * 0.02);
+  c.lineTo(cx + r * 0.42, cy + r * 0.14); c.closePath(); c.fill();
+  c.restore();
+  c.strokeStyle = "#ffffff"; c.lineWidth = 3;
+  c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.stroke();
+  c.strokeStyle = RED; c.lineWidth = 2.4;
+  c.beginPath(); c.arc(cx, cy, r + 1.6, 0, Math.PI * 2); c.stroke();
+}
+// Tiny scene glyph for a map cell: portrait / still / landscape / market / maproom.
+function sceneGlyph(c, scene, cx, cy, s) {
+  c.save(); c.translate(cx, cy); c.scale(s, s); c.lineJoin = "round";
+  if (scene === "portrait") {
+    c.fillStyle = "#7a3b5e"; c.beginPath(); c.ellipse(0, 13, 11, 9, 0, Math.PI, 0); c.fill();
+    c.fillStyle = "#f2c49b"; c.beginPath(); c.ellipse(0, -2, 7.5, 9, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#2e2233"; c.beginPath(); c.arc(0, -12, 4.5, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(0, -8.5, 8, 4.2, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#2e2233";
+    c.beginPath(); c.arc(-2.8, -1.5, 1.1, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(2.8, -1.5, 1.1, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "#b03a5e"; c.lineWidth = 1.6;
+    c.beginPath(); c.arc(0, 2.5, 3, Math.PI * 0.2, Math.PI * 0.8); c.stroke();
+  } else if (scene === "still") {
+    c.fillStyle = "#b03a7a";
+    c.beginPath(); c.moveTo(-7, 14); c.lineTo(-4, -2); c.lineTo(4, -2); c.lineTo(7, 14); c.closePath(); c.fill();
+    for (const [dx, dy, col] of [[-8, -9, "#e4572e"], [0, -13, "#f2c14e"], [8, -9, "#e86aa8"]]) {
+      c.strokeStyle = "#2f6b45"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(0, -2); c.lineTo(dx, dy + 3); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.arc(dx, dy, 5, 0, Math.PI * 2); c.fill();
+    }
+  } else if (scene === "landscape") {
+    c.fillStyle = "#ffd166"; c.beginPath(); c.arc(-9, -10, 5.5, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#2e7a96"; c.fillRect(-15, 6, 30, 9);
+    c.fillStyle = "#7a4a2e";
+    c.beginPath(); c.moveTo(-11, 7); c.lineTo(13, 7); c.lineTo(8, 13); c.lineTo(-7, 13); c.closePath(); c.fill();
+    c.strokeStyle = "#4a3524"; c.lineWidth = 2.4;
+    c.beginPath(); c.moveTo(1, 7); c.lineTo(1, -13); c.stroke();
+    c.fillStyle = "#ffffff";
+    c.beginPath(); c.moveTo(3, -12); c.lineTo(3, 5); c.lineTo(13, 5); c.closePath(); c.fill();
+    c.fillStyle = "#d92b2b";
+    c.beginPath(); c.moveTo(1, -14); c.lineTo(10, -11.5); c.lineTo(1, -9); c.closePath(); c.fill();
+  } else if (scene === "market") {
+    for (let i = 0; i < 4; i++) {
+      c.fillStyle = i % 2 ? "#fff6dd" : "#e4572e";
+      c.beginPath(); c.moveTo(-14 + i * 7, -3); c.lineTo(0, -14); c.lineTo(-7 + i * 7, -3); c.closePath(); c.fill();
+    }
+    c.fillStyle = "#8a5a2b"; c.fillRect(-13, 4, 26, 10);
+    for (const [dx, col] of [[-8, "#f2c14e"], [0, "#e4572e"], [8, "#7ab648"]]) {
+      c.fillStyle = col; c.beginPath(); c.arc(dx, 1, 4.6, 0, Math.PI * 2); c.fill();
+    }
+  } else { // maproom compass
+    c.fillStyle = "#f7ecc8"; c.beginPath(); c.arc(0, 0, 14, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "#b08948"; c.lineWidth = 2.4;
+    c.beginPath(); c.arc(0, 0, 14, 0, Math.PI * 2); c.stroke();
+    c.fillStyle = "#38618c";
+    c.beginPath(); c.moveTo(0, -12); c.lineTo(3.5, 0); c.lineTo(0, 12); c.lineTo(-3.5, 0); c.closePath(); c.fill();
+    c.fillStyle = "#d92b2b";
+    c.beginPath(); c.moveTo(-12, 0); c.lineTo(0, 3.5); c.lineTo(12, 0); c.lineTo(0, -3.5); c.closePath(); c.fill();
+    c.fillStyle = "#f2c14e"; c.beginPath(); c.arc(0, 0, 3, 0, Math.PI * 2); c.fill();
+  }
+  c.restore();
+}
+
 export function render(c, state, time) {
   wall(c);
   if (state.screen === "map") renderMap(c, state, time);
@@ -169,7 +271,8 @@ function renderRace(c, state, time) {
   c.fillStyle = PLUM; rr(c, 408, 54, 208, 46, 12); c.fill();
   text(c, `${remain} REMAIN`, VIEW_W / 2, 78, 38, "#ffffff", "center", 900);
   text(c, `VERA ${race.veraScore}`, 1002, 79, 30, RED, "right", 900);
-  pips(c, race.veraScore, 874, 79, RED, true);
+  pips(c, race.veraScore, 834, 79, RED, true);
+  veraChip(c, 866, 79, 17); // her face + brush, right beside her scoreline
   const veraIn = race.freezeLeft > 0 ? `FROZEN ${Math.ceil(race.freezeLeft)}s` : `Vera claims in ${Math.max(0, race.veraTimer).toFixed(0)}s`;
   chip(c, veraIn, 806, 104, 200, 26, race.freezeLeft > 0 ? TEAL : RED, "#ffffff", 15);
   chip(c, `first to 8 · ${race.gallery.name}`, 18, 104, 330, 26, "#e5d5ae", INK, 14);
@@ -263,19 +366,29 @@ function renderMap(c, state, time) {
   chip(c, `BURN METER ${state.burn}/3 ${"🔥".repeat(state.burn)}`, 200, 108, 210, 30, state.burn ? RED : "#e5d5ae", state.burn ? "#ffffff" : INK, 16);
   chip(c, `SCORE ${state.score}`, 424, 108, 170, 30, PLUM, "#f7d774", 16);
   chip(c, `GRADE ${campaignGrade(state)}`, 608, 108, 380, 30, "#e5d5ae", INK, 15);
+  veraChip(c, 976, 44, 27); // Vera watches the map from the header corner
   for (const cell of MAP_CELLS) {
     const status = state.cleared[cell.index];
     const unlocked = cell.index === 0 || state.cleared[cell.index - 1] !== null || status !== null || state.mode === "free";
     c.fillStyle = status === "you" ? "#d8f0e8" : status === "vera" ? "#f8d8d8" : unlocked ? "#fff6dd" : "#e9ddc0";
     rr(c, cell.x, cell.y, cell.w, cell.h, 10); c.fill();
-    c.strokeStyle = status === "you" ? TEAL : status === "vera" ? RED : GILT;
-    c.lineWidth = 2.5; rr(c, cell.x, cell.y, cell.w, cell.h, 10); c.stroke();
+    const isNext = !status && unlocked && state.cleared.findIndex((v, i) =>
+      !v && (i === 0 || state.cleared[i - 1] !== null)) === cell.index;
+    c.strokeStyle = status === "you" ? TEAL : status === "vera" ? RED : isNext ? "#e08a1e" : GILT;
+    c.lineWidth = isNext ? 4.5 : 2.5; rr(c, cell.x, cell.y, cell.w, cell.h, 10); c.stroke();
+    if (isNext) chip(c, "NEXT ▶", cell.x + cell.w - 76, cell.y - 11, 66, 22, RED, "#ffffff", 13);
+    sceneGlyph(c, cell.gallery.scene, cell.x + cell.w - 25, cell.y + cell.h - 23, 0.8);
     text(c, `${cell.index + 1}. ${cell.gallery.name}`, cell.x + 12, cell.y + 24, 16.5, INK, "left", 900);
     text(c, `${cell.gallery.scene} · 14 details · first to 8`, cell.x + 12, cell.y + 48, 14, "#6b5a3a");
     text(c, status === "you" ? "✓ SEALED" : status === "vera" ? "✕ BURNED" : unlocked ? `▶ ${modifierOf(cell.gallery).label}` : "🔒 sealed wing",
       cell.x + 12, cell.y + 68, 14.5, status === "you" ? TEAL : status === "vera" ? RED : PLUM, "left", 900);
   }
-  text(c, state.message, VIEW_W / 2, 529, 16.5, PLUM, "center", 700);
+  // Message as a toast pill, same language as the race claim toast.
+  c.font = "700 16.5px Georgia, serif";
+  const mw = Math.min(920, Math.ceil(c.measureText(state.message).width) + 44);
+  c.fillStyle = PLUM; rr(c, VIEW_W / 2 - mw / 2, 514, mw, 32, 16); c.fill();
+  c.strokeStyle = "#f7d774"; c.lineWidth = 2; rr(c, VIEW_W / 2 - mw / 2, 514, mw, 32, 16); c.stroke();
+  text(c, state.message, VIEW_W / 2, 531, 16.5, "#f7d774", "center", 700);
   chip(c, "D — DAILY SEED", 250, 566, 220, 38, PLUM, "#f7d774", 16);
   chip(c, "F — FREE PLAY (all open)", 500, 566, 300, 38, TEAL, "#ffffff", 16);
   text(c, `Click either painting · Arrows + Enter claim · 1 Freeze · 2 Magnifier · 3 Wager · 4 Clue · P pause · R restart · Esc map · seed ${state.seedText}`,
@@ -289,6 +402,7 @@ function renderAccusation(c, state, time) {
   text(c, "ACCUSATION FINALE — WHICH PANEL IS THE ORIGINAL?", VIEW_W / 2, 36, 31, "#f7d774", "center", 900);
   text(c, `Race finished YOU ${acc.youScore} — VERA ${acc.veraScore}. ${acc.youWonRace ? "Accuse wrong and the gallery flips to Vera." : "Accuse right and the gallery is saved."} Clues name original traits:`,
     VIEW_W / 2, 70, 16.5, CREAM, "center");
+  veraChip(c, 976, 68, 19); // Vera, accused — face + brush beside the finale scoreline
   const leftForged = !acc.originalOnLeft;
   const seedText = `${state.seedText}-${acc.galleryIndex}`;
   drawPainting(c, acc.gallery, acc.details, ACC_PANEL_L, { forgedSide: leftForged, seedText, time, showRings: false });
@@ -297,11 +411,26 @@ function renderAccusation(c, state, time) {
   chip(c, "PANEL B — accuse", ACC_PANEL_R.x + 90, ACC_PANEL_R.y + ACC_PANEL_R.h + 14, 240, 36, RED, "#ffffff", 17);
   text(c, "A / ←", ACC_PANEL_L.x + ACC_PANEL_L.w / 2, ACC_PANEL_L.y - 24, 17, TEAL, "center", 900);
   text(c, "B / →", ACC_PANEL_R.x + ACC_PANEL_R.w / 2, ACC_PANEL_R.y - 24, 17, RED, "center", 900);
+  // Toast + claimed pips strip: the finished race state, same language as the cover.
+  const finToast = "14/14 CLAIMED \u00b7 3 CLUES \u00b7 ACCUSE WRONG = GALLERY FLIPS";
+  c.font = "900 15px Georgia, serif";
+  const fw = Math.ceil(c.measureText(finToast).width) + 40;
+  c.fillStyle = PLUM; rr(c, VIEW_W / 2 - fw / 2, 508, fw, 30, 15); c.fill();
+  c.strokeStyle = "#f7d774"; c.lineWidth = 2.5; rr(c, VIEW_W / 2 - fw / 2, 508, fw, 30, 15); c.stroke();
+  text(c, finToast, VIEW_W / 2, 524, 15, "#f7d774", "center", 900);
+  const ordered = acc.details.slice().sort((a, b) => (a.claimOrder || 99) - (b.claimOrder || 99));
+  ordered.forEach((d, i) => {
+    const px = i < 7 ? 66 + i * 25 : VIEW_W - 66 - (13 - i) * 25;
+    c.beginPath(); c.arc(px, 523, 8.5, 0, Math.PI * 2);
+    c.fillStyle = d.claimedBy ? tierOf(d.tier).color : "#e5d5ae"; c.fill();
+    c.strokeStyle = d.claimedBy === "vera" ? RED : TEAL; c.lineWidth = 2.8; c.stroke();
+  });
   acc.clues.forEach((clue, i) => {
     const x = 58 + i * 312;
     c.fillStyle = "#fff6dd"; rr(c, x, 546, 296, 72, 10); c.fill();
     c.strokeStyle = GILT; c.lineWidth = 2.5; rr(c, x, 546, 296, 72, 10); c.stroke();
-    text(c, `CLUE ${i + 1}`, x + 14, 564, 14, RED, "left", 900);
+    circleNum(c, String(i + 1), x + 22, 564, RED);
+    text(c, `CLUE ${i + 1}`, x + 44, 564, 14, RED, "left", 900);
     wrapText(c, clue, x + 14, 586, 268, 15, INK);
   });
 }

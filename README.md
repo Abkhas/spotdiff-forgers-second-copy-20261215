@@ -23,8 +23,11 @@ is sealed or flips to Vera. Lose 3 galleries and she burns the evidence.
 - Modifiers: Dim Wing, Crowd Hour, Restoration Scaffolding, Twin Signatures.
 - Every difference is the same object in both panels with one quiet change — a petal
   fewer, a collar gone, a sail stripe polished away — each seated in its scene surface (bird on a branch, hat on a figure, clock on its tower, gem in a shop window, lamp on the quay) amid dense drawn scenes
-  (harbour town with lighthouse and reflections, portrait sitting, still life, market
-  stalls, chart room) full of identical decoys, so the hunt is fair but never obvious.
+  (harbour town with lighthouse, wheeling gulls, distant tall ships, a quay crowd and
+  building/lamp reflections in the water; portrait sitting, still life, market stalls,
+  chart room) full of identical decoys, so the hunt is fair but never obvious. Unfound
+  details sit in a whisper of gallery light; Vera's portrait chip (bun, red dress,
+  paintbrush) rides beside her scoreline, the map header and the accusation finale.
 - Campaign map with burn meter, daily seed, free play, pause/restart, keyboard + mouse,
   WebAudio cues (brush, coin, torn canvas, Vera's countdown tick), fully offline
   static files under `game/`.

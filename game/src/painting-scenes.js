@@ -54,6 +54,33 @@ function decoyBird(c, x, y, s, col) {
   c.beginPath(); c.arc(x - 6 * s, y, 6 * s, Math.PI * 1.15, Math.PI * 1.95); c.stroke();
   c.beginPath(); c.arc(x + 6 * s, y, 6 * s, Math.PI * 1.05, Math.PI * 1.85); c.stroke();
 }
+function gull(c, x, y, s, flip = 1) {
+  // White harbour gull: body, swept wings with dark tips, orange beak — reads at sheet size.
+  c.strokeStyle = "rgba(90,110,130,0.6)"; c.lineWidth = 4.6 * s; c.lineCap = "round";
+  c.beginPath(); c.moveTo(x - 13 * s * flip, y - 5 * s); c.quadraticCurveTo(x - 5 * s * flip, y - 10 * s, x, y - 2 * s); c.stroke();
+  c.beginPath(); c.moveTo(x + 13 * s * flip, y - 6 * s); c.quadraticCurveTo(x + 6 * s * flip, y - 11 * s, x, y - 2 * s); c.stroke();
+  c.strokeStyle = "#ffffff"; c.lineWidth = 3.4 * s;
+  c.beginPath(); c.moveTo(x - 13 * s * flip, y - 5 * s); c.quadraticCurveTo(x - 5 * s * flip, y - 10 * s, x, y - 2 * s); c.stroke();
+  c.beginPath(); c.moveTo(x + 13 * s * flip, y - 6 * s); c.quadraticCurveTo(x + 6 * s * flip, y - 11 * s, x, y - 2 * s); c.stroke();
+  c.strokeStyle = "#33424a"; c.lineWidth = 2.2 * s;
+  c.beginPath(); c.moveTo(x - 13 * s * flip, y - 5 * s); c.lineTo(x - 9 * s * flip, y - 7.5 * s); c.stroke();
+  c.beginPath(); c.moveTo(x + 13 * s * flip, y - 6 * s); c.lineTo(x + 9 * s * flip, y - 8.5 * s); c.stroke();
+  ell(c, x, y, 7.5 * s, 3.6 * s, "#ffffff");
+  circle(c, x + 7 * s * flip, y - 2.5 * s, 3.2 * s, "#ffffff");
+  poly(c, [[x + 9.5 * s * flip, y - 3 * s], [x + 15 * s * flip, y - 1.5 * s], [x + 9.5 * s * flip, y - 0.5 * s]], "#e08a1e");
+  circle(c, x + 7.5 * s * flip, y - 3.2 * s, 0.9 * s, "#2e2233");
+}
+function distantShip(c, x, y, s, tone = "rgba(70,90,110,0.55)") {
+  // Far tall ship on the horizon water: pale sails, dark hull — depth behind the town boats.
+  ell(c, x, y + 8 * s, 24 * s, 3 * s, "rgba(255,255,255,0.4)");
+  poly(c, [[x - 20 * s, y], [x + 20 * s, y], [x + 14 * s, y + 7 * s], [x - 14 * s, y + 7 * s]], tone);
+  for (const dx of [-9, 2, 12]) {
+    line(c, x + dx * s, y, x + dx * s, y - 30 * s, tone, 2.2 * s);
+    poly(c, [[x + dx * s + 1.5 * s, y - 29 * s], [x + dx * s + 1.5 * s, y - 8 * s], [x + dx * s + 11 * s, y - 8 * s]], "rgba(255,248,225,0.85)");
+    poly(c, [[x + dx * s - 1.5 * s, y - 24 * s], [x + dx * s - 1.5 * s, y - 8 * s], [x + dx * s - 9 * s, y - 8 * s]], "rgba(255,248,225,0.65)");
+  }
+  poly(c, [[x + 2 * s, y - 31 * s], [x + 12 * s, y - 28 * s], [x + 2 * s, y - 25 * s]], "#d92b2b");
+}
 function tree(c, x, baseY, s, greens) {
   c.fillStyle = "#5e4028";
   poly(c, [[x - 4 * s, baseY], [x - 2 * s, baseY - 34 * s], [x + 3 * s, baseY - 34 * s], [x + 5 * s, baseY]], "#5e4028");
@@ -133,9 +160,22 @@ function drawHarbour(c, g, x, y, w, h, rng) {
   cloud(c, x + w * 0.16, y + h * 0.12, 0.95); cloud(c, x + w * 0.55, y + h * 0.08, 0.75);
   cloud(c, x + w * 0.86, y + h * 0.16, 1.05); cloud(c, x + w * 0.38, y + h * 0.24, 0.6);
   for (let i = 0; i < 6; i++) decoyBird(c, x + w * (0.1 + i * 0.15), y + h * (0.2 + (i % 3) * 0.045), 0.8, "rgba(46,60,80,0.75)");
+  // A wheeling gull flock fills the emptier sky between sun, clouds and rooftops.
+  gull(c, x + w * 0.3, y + h * 0.13, 1.05, 1); gull(c, x + w * 0.42, y + h * 0.19, 0.8, -1);
+  gull(c, x + w * 0.63, y + h * 0.12, 0.95, 1); gull(c, x + w * 0.72, y + h * 0.22, 0.7, -1);
+  gull(c, x + w * 0.08, y + h * 0.3, 0.85, 1); gull(c, x + w * 0.93, y + h * 0.3, 0.75, -1);
+  gull(c, x + w * 0.52, y + h * 0.3, 0.62, 1);
   // headlands + lighthouse
   poly(c, [[x, y + h * 0.52], [x + w * 0.2, y + h * 0.4], [x + w * 0.34, y + h * 0.55], [x + w * 0.34, y + h * 0.7], [x, y + h * 0.7]], "#7d9c8a");
   poly(c, [[x + w * 0.74, y + h * 0.58], [x + w * 0.9, y + h * 0.44], [x + w, y + h * 0.5], [x + w, y + h * 0.72], [x + w * 0.74, y + h * 0.72]], "#6b8f7d");
+  // Tiny white cottages + pines on both headlands: inhabited distance, not bare hills.
+  for (const [fx, fy] of [[0.07, 0.5], [0.15, 0.46], [0.24, 0.51], [0.8, 0.54], [0.94, 0.52]]) {
+    c.fillStyle = "#fff6dd"; c.fillRect(x + w * fx, y + h * fy, 15, 11);
+    poly(c, [[x + w * fx - 2, y + h * fy], [x + w * fx + 7.5, y + h * fy - 8], [x + w * fx + 17, y + h * fy]], "#b04a3a");
+    c.fillStyle = "#ffe9a8"; c.fillRect(x + w * fx + 5, y + h * fy + 4, 5, 6);
+  }
+  for (const [fx, fy, fs] of [[0.04, 0.56, 0.5], [0.2, 0.55, 0.42], [0.78, 0.6, 0.45], [0.97, 0.58, 0.5]])
+    tree(c, x + w * fx, y + h * fy, fs, ["#2f6b45", "#3a7a4f", "#4f9c5e"]);
   // Lighthouse on the pier at the town's edge, tall enough to read at sheet size.
   const lhX = x + w * 0.875, lhBase = y + h * 0.7;
   c.globalAlpha = 0.15;
@@ -182,6 +222,12 @@ function drawHarbour(c, g, x, y, w, h, rng) {
   lampPost(c, x + w * 0.84, shoreY + h * 0.05, 0.8, false);
   const coats = ["#b03a5e", "#38618c", "#2e6b4f", "#e08a1e", "#6b2e5e", "#d92b2b"];
   for (let i = 0; i < 6; i++) figure(c, x + w * (0.1 + i * 0.145), shoreY + h * 0.052, 0.72, coats[(i + v) % coats.length]);
+  // Quay crowd depth: a smaller back row + children with parcels between the strollers.
+  for (let i = 0; i < 9; i++) figure(c, x + w * (0.055 + i * 0.108), shoreY + h * 0.04, 0.46, coats[(i + v + 2) % coats.length], "#5e4a2f");
+  for (const [fx, col] of [[0.17, "#e08a1e"], [0.45, "#1b9e8f"], [0.73, "#b03a7a"]]) {
+    figure(c, x + w * fx, shoreY + h * 0.056, 0.42, col);
+    c.fillStyle = "#f2c14e"; c.fillRect(x + w * fx + 6, shoreY + h * 0.056 - 13, 8, 7);
+  }
   for (const fx of [0.3, 0.62, 0.93]) {
     c.fillStyle = "#a8793e"; c.fillRect(x + w * fx, shoreY + h * 0.012, 20, 15);
     c.strokeStyle = "#7a5a2e"; c.lineWidth = 2; c.strokeRect(x + w * fx, shoreY + h * 0.012, 20, 15);
@@ -205,6 +251,35 @@ function drawHarbour(c, g, x, y, w, h, rng) {
     line(c, lhX - 12 + (i % 2) * 6, sy, lhX + 12, sy, "#ffffff", 2.6);
   }
   c.globalAlpha = 1;
+  // Building + lamp reflections: broken colour columns under the quay, widening downward.
+  const reflCols = ["#f6e3c0", "#b04a3a", "#7a3b5e", "#38618c", "#f3d3c0", "#9c4a2f", "#2e6b7a", "#eec9a8"];
+  for (let i = 0; i < 12; i++) {
+    const rx = x + w * (0.05 + i * 0.078);
+    for (let j = 0; j < 5; j++) {
+      c.globalAlpha = 0.26 - j * 0.042;
+      line(c, rx - 6 - j * 2 + (j % 2) * 5, shoreY + h * (0.085 + j * 0.038),
+        rx + 6 + j * 2 + (j % 2) * 5, shoreY + h * (0.085 + j * 0.038), reflCols[(i + v) % reflCols.length], 3.2);
+    }
+  }
+  for (const fx of [0.2, 0.52, 0.84]) for (let j = 0; j < 6; j++) {
+    c.globalAlpha = 0.55 - j * 0.08;
+    line(c, x + w * fx - 7 + (j % 2) * 4, shoreY + h * (0.08 + j * 0.034),
+      x + w * fx + 7 - (j % 2) * 3, shoreY + h * (0.08 + j * 0.034), "#ffb703", 3.4);
+  }
+  c.globalAlpha = 1;
+  // Distant tall ships + a rowing skiff on the far water, behind the foreground boats.
+  distantShip(c, x + w * 0.4, y + h * 0.8, 0.5);
+  distantShip(c, x + w * 0.63, y + h * 0.79, 0.4, "rgba(90,70,90,0.5)");
+  ell(c, x + w * 0.06, y + h * 0.83, 20, 4, "rgba(255,255,255,0.4)");
+  poly(c, [[x + w * 0.06 - 18, y + h * 0.825], [x + w * 0.06 + 18, y + h * 0.825], [x + w * 0.06 + 11, y + h * 0.845], [x + w * 0.06 - 11, y + h * 0.845]], "#6b4a2e");
+  figure(c, x + w * 0.06, y + h * 0.828, 0.5, "#b03a5e");
+  line(c, x + w * 0.06 + 6, y + h * 0.81, x + w * 0.06 + 22, y + h * 0.845, "#8a5a2b", 2.6);
+  // Foreground wave arcs so the near water is painted, not flat.
+  c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 2.4;
+  for (let i = 0; i < 10; i++) {
+    const wx2 = x + w * (0.05 + i * 0.1), wy2 = y + h * (0.93 + (i % 2) * 0.035);
+    c.beginPath(); c.arc(wx2, wy2, 13, Math.PI * 0.12, Math.PI * 0.88); c.stroke();
+  }
   sailboat(c, x + w * (0.18 + (v % 3) * 0.05), y + h * 0.84, 0.95, "#ffffff");
   sailboat(c, x + w * 0.56, y + h * 0.9, 1.15, "#f7d774");
   sailboat(c, x + w * 0.8, y + h * 0.82, 0.8, "#f3b8c6");
@@ -395,6 +470,8 @@ function drawMarket(c, g, x, y, w, h, rng) {
   c.fillStyle = sky; c.fillRect(x, y, w, h * 0.55);
   circle(c, x + w * 0.88, y + h * 0.12, 22, "#ffd166");
   cloud(c, x + w * 0.2, y + h * 0.1, 0.8); cloud(c, x + w * 0.6, y + h * 0.07, 0.65);
+  gull(c, x + w * 0.38, y + h * 0.13, 0.9, 1); gull(c, x + w * 0.52, y + h * 0.2, 0.7, -1);
+  gull(c, x + w * 0.72, y + h * 0.16, 0.8, 1);
   // facades behind the stalls
   let bx = x;
   const walls = ["#f6e3c0", "#eec9a8", "#dfe8d8", "#f3d3c0", "#e8ddf0"];
@@ -574,10 +651,10 @@ export function drawDetail(c, detail, forged, cx, cy, s) {
     c.beginPath(); c.arc(-2, 0, 15, Math.PI * 0.34, Math.PI * 1.66);
     c.quadraticCurveTo(8, 0, Math.cos(Math.PI * 0.34) * 15 - 2, Math.sin(Math.PI * 0.34) * 15);
     c.closePath(); c.fill();
-    if (!forged) star(c, 12, -10, 7, "#f7d774", 4); // forged: companion star gone
+    if (!forged) star(c, 12, -10, 8.5, "#f7d774", 4); // forged: companion star gone
   } else if (k === "star") {
     star(c, 0, 0, 16, "#f2b705");
-    if (!forged) circle(c, 0, 0, 4.5, "#c9184a"); // forged: ruby centre gone
+    if (!forged) { circle(c, 0, 0, 5.8, "#c9184a"); star(c, -1.5, -1.5, 2.4, "#ffffff", 4); } // forged: ruby centre gone
     else circle(c, 0, 0, 4.5, "#f2b705");
   } else if (k === "flower") {
     line(c, 0, 8, 0, 20, "#2f6b45", 3.5);
@@ -592,12 +669,12 @@ export function drawDetail(c, detail, forged, cx, cy, s) {
     c.fillStyle = "#5e4a2f"; c.fillRect(-14, -18, 4, 37);
     circle(c, -12, -19, 3.5, "#f2c14e");
     poly(c, [[-10, -17], [20, -8], [-10, 1]], "#e4572e");
-    if (!forged) poly(c, [[-10, -12.5], [9, -8], [-10, -3.5]], "#fff6dd"); // forged: white stripe gone
+    if (!forged) poly(c, [[-10, -13.5], [12, -8], [-10, -2.5]], "#fff6dd"); // forged: white stripe gone
   } else if (k === "lamp") {
     c.fillStyle = "#33424a"; c.fillRect(-2, -2, 4, 20);
     ell(c, 0, 19, 9, 3, "#33424a");
     if (!forged) { c.globalAlpha = 0.35; circle(c, 0, -10, 18, "#ffb703"); c.globalAlpha = 1; }
-    circle(c, 0, -10, 11, forged ? "#e8d9a8" : "#ffb703"); // forged: lamp unlit
+    circle(c, 0, -10, 11, forged ? "#aeb8bf" : "#ffb703"); // forged: lamp unlit
     poly(c, [[-13, -17], [13, -17], [0, -25]], "#33424a");
     circle(c, 0, -10, 4, "#fff0b8");
   } else if (k === "bird") {
@@ -608,7 +685,7 @@ export function drawDetail(c, detail, forged, cx, cy, s) {
     poly(c, [[17, -5], [25, -2], [17, 0]], "#f2c14e");
     circle(c, 13.5, -6.5, 1.7, "#ffffff");
     // wing: three feather arcs original, two forged
-    c.strokeStyle = "#274e6e"; c.lineWidth = 2.4;
+    c.strokeStyle = "#1d3d59"; c.lineWidth = 3.1;
     const feathers = forged ? 2 : 3;
     for (let i = 0; i < feathers; i++) {
       c.beginPath(); c.arc(-3 + i * 5, 1, 6 - i, Math.PI * 0.15, Math.PI * 0.85); c.stroke();
@@ -620,34 +697,34 @@ export function drawDetail(c, detail, forged, cx, cy, s) {
     c.globalAlpha = 0.4; circle(c, -5, -1, 4.5, "#ffffff"); c.globalAlpha = 1;
     c.strokeStyle = "#6b4a2e"; c.lineWidth = 3;
     c.beginPath(); c.moveTo(0, -9); c.quadraticCurveTo(2, -14, 5, -16); c.stroke();
-    if (!forged) poly(c, [[4, -16], [16, -13], [6, -7]], "#3a7a4f"); // forged: leaf gone
+    if (!forged) poly(c, [[4, -16], [19, -12], [6, -6]], "#2f7a45"); // forged: leaf gone
   } else if (k === "window") {
     c.fillStyle = "#bfe3ea"; c.fillRect(-13, -17, 26, 34);
     cloud(c, 0, -7, 0.32);
     c.strokeStyle = "#5e4a2f"; c.lineWidth = 4; c.strokeRect(-13, -17, 26, 34);
     c.lineWidth = 3;
     c.beginPath(); c.moveTo(-13, 0); c.lineTo(13, 0); c.stroke();
-    if (!forged) { c.beginPath(); c.moveTo(0, -17); c.lineTo(0, 17); c.stroke(); } // forged: mullion gone
+    if (!forged) { c.lineWidth = 4.5; c.beginPath(); c.moveTo(0, -17); c.lineTo(0, 17); c.stroke(); } // forged: mullion gone
     c.fillStyle = "#b03a7a"; c.fillRect(-15, 17, 30, 5);
     circle(c, -8, 15, 4, "#e86aa8"); circle(c, 2, 14, 4, "#f2c14e"); circle(c, 10, 15, 4, "#e86aa8");
   } else if (k === "hat") {
     c.fillStyle = "#6b2e5e"; c.fillRect(-11, -19, 22, 25);
     c.globalAlpha = 0.25; c.fillStyle = "#ffffff"; c.fillRect(-8, -19, 5, 25); c.globalAlpha = 1;
-    if (!forged) { c.fillStyle = "#f2c14e"; c.fillRect(-11, -4, 22, 6); } // forged: gold band gone
+    if (!forged) { c.fillStyle = "#f2c14e"; c.fillRect(-11, -5, 22, 8); } // forged: gold band gone
     ell(c, 0, 8, 19, 5.5, "#57244c");
-    if (!forged) star(c, 11, -1, 5, "#f7d774", 4);
+    if (!forged) star(c, 11, -1, 6.5, "#f7d774", 4);
   } else if (k === "key") {
     c.strokeStyle = "#d9a441"; c.lineWidth = 5;
     c.beginPath(); c.arc(0, -12, 8, 0, Math.PI * 2); c.stroke();
     c.beginPath(); c.moveTo(0, -4); c.lineTo(0, 17); c.stroke();
     c.lineWidth = 4.5;
     c.beginPath(); c.moveTo(0, 17); c.lineTo(9, 17); c.stroke();
-    if (!forged) { c.beginPath(); c.moveTo(0, 9); c.lineTo(8, 9); c.stroke(); } // forged: one tooth fewer
+    if (!forged) { c.beginPath(); c.moveTo(0, 9); c.lineTo(10, 9); c.stroke(); } // forged: one tooth fewer
   } else if (k === "boat") {
     poly(c, [[-17, 9], [17, 9], [11, 18], [-11, 18]], "#8a5a2b");
     c.fillStyle = "#5e4a2f"; c.fillRect(-2, -18, 4, 27);
     poly(c, [[2, -18], [2, 7], [18, 7]], "#ffffff");
-    if (!forged) poly(c, [[2, -8], [2, -2], [11.5, -2]], "#e4572e"); // forged: sail stripe gone
+    if (!forged) poly(c, [[2, -10], [2, -1], [13, -1]], "#d92b2b"); // forged: sail stripe gone
     poly(c, [[-2, -14], [-2, 7], [-15, 7]], "#f7d774");
     poly(c, [[0, -18], [10, -15], [0, -12]], "#d92b2b");
   } else if (k === "clock") {
@@ -658,10 +735,10 @@ export function drawDetail(c, detail, forged, cx, cy, s) {
       const a = i * Math.PI / 6;
       line(c, Math.cos(a) * 12.5, Math.sin(a) * 12.5, Math.cos(a) * 14.5, Math.sin(a) * 14.5, "#5e4a2f", 1.8);
     }
-    c.lineWidth = 3.5; c.strokeStyle = "#2e2233";
-    c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -11); c.stroke(); // hour hand: noon both
-    c.beginPath(); c.moveTo(0, 0);
-    if (!forged) c.lineTo(8, 5); else c.lineTo(-8, 5); // forged: minute hand mirrored
+    c.lineWidth = 4.2; c.strokeStyle = "#2e2233";
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -12); c.stroke(); // hour hand: noon both
+    c.strokeStyle = "#c9184a"; c.beginPath(); c.moveTo(0, 0);
+    if (!forged) c.lineTo(9.5, 6); else c.lineTo(-9.5, 6); // forged: minute hand mirrored
     c.stroke();
     circle(c, 0, 0, 2.6, "#c9184a");
   } else if (k === "cat") {
@@ -676,9 +753,9 @@ export function drawDetail(c, detail, forged, cx, cy, s) {
     poly(c, [[-6, -14], [-5, -18], [-2.5, -14]], "#e86aa8");
     poly(c, [[6, -14], [5, -18], [2.5, -14]], "#e86aa8");
     if (!forged) { // forged: red collar + bell gone
-      c.strokeStyle = "#d92b2b"; c.lineWidth = 4;
-      c.beginPath(); c.arc(0, -1, 8, Math.PI * 0.2, Math.PI * 0.8); c.stroke();
-      circle(c, 0, 7, 3.6, "#f2c14e");
+      c.strokeStyle = "#d92b2b"; c.lineWidth = 5.5;
+      c.beginPath(); c.arc(0, -1, 8.5, Math.PI * 0.18, Math.PI * 0.82); c.stroke();
+      circle(c, 0, 7.5, 4.6, "#f2c14e");
     }
     ell(c, -3.5, -8, 2.2, 3, "#f2c14e"); ell(c, 3.5, -8, 2.2, 3, "#f2c14e");
     circle(c, -3.5, -8, 1, "#2e2233"); circle(c, 3.5, -8, 1, "#2e2233");
@@ -704,7 +781,7 @@ export function drawDetail(c, detail, forged, cx, cy, s) {
     ell(c, -3, 4, 2.5, 6, "#f7e3b0");
     if (!forged) { // forged: flame snuffed to a wisp, candle itself identical
       c.globalAlpha = 0.3; circle(c, 0, -11, 13, "#ffb703"); c.globalAlpha = 1;
-      poly(c, [[0, -20], [6, -6], [-6, -6]], "#ffb703");
+      poly(c, [[0, -23], [7, -6], [-7, -6]], "#ffb703");
       poly(c, [[0, -14], [3.5, -6], [-3.5, -6]], "#e4572e");
     } else {
       c.strokeStyle = "#9aa3ad"; c.lineWidth = 2.5;
@@ -715,16 +792,16 @@ export function drawDetail(c, detail, forged, cx, cy, s) {
     poly(c, [[-13, -6], [14, -6], [0, 16]], "#a4133c");
     line(c, -13, -6, 14, -6, "#f7d774", 2);
     if (!forged) { // forged: facet lines polished away
-      line(c, -5, -15, 0, 16, "rgba(255,255,255,0.65)", 2);
-      line(c, 6, -15, 0, 16, "rgba(255,255,255,0.65)", 2);
-      line(c, -5, -15, 6, -15, "rgba(255,255,255,0.65)", 2);
+      line(c, -5, -15, 0, 16, "rgba(255,255,255,0.9)", 3);
+      line(c, 6, -15, 0, 16, "rgba(255,255,255,0.9)", 3);
+      line(c, -5, -15, 6, -15, "rgba(255,255,255,0.9)", 3);
     }
     star(c, -5, -8, 5, "#ffffff", 4);
   } else if (k === "ribbon") {
     poly(c, [[0, 0], [-18, -11], [-18, 11]], "#b03a7a");
     // forged: right loop tied smaller — same pink bow
     if (!forged) poly(c, [[0, 0], [18, -11], [18, 11]], "#b03a7a");
-    else poly(c, [[0, 0], [12, -7], [12, 7]], "#b03a7a");
+    else poly(c, [[0, 0], [10, -6], [10, 6]], "#b03a7a");
     poly(c, [[-4, 4], [-9, 18], [-2, 15], [1, 19], [3, 5]], "#8a2a5e");
     circle(c, 0, 0, 6, "#8a2a5e");
     circle(c, 0, 0, 2.6, "#f2c14e");
@@ -734,12 +811,12 @@ export function drawDetail(c, detail, forged, cx, cy, s) {
     c.quadraticCurveTo(16, -5, 9, 10); c.quadraticCurveTo(4, 16, 0, 18);
     c.quadraticCurveTo(-4, 16, -9, 10); c.quadraticCurveTo(-16, -5, 0, -18); c.fill();
     if (!forged) { // forged: centre vein + side veins gone
-      c.strokeStyle = "#1e5e33"; c.lineWidth = 2.6;
+      c.strokeStyle = "#14532a"; c.lineWidth = 3.6;
       c.beginPath(); c.moveTo(0, -15); c.lineTo(0, 19); c.stroke();
       c.lineWidth = 1.8;
       for (const fy of [-8, -1, 6]) {
-        line(c, 0, fy, 8, fy - 5, "#1e5e33", 1.8);
-        line(c, 0, fy, -8, fy - 5, "#1e5e33", 1.8);
+        line(c, 0, fy, 9, fy - 5, "#14532a", 2.6);
+        line(c, 0, fy, -9, fy - 5, "#14532a", 2.6);
       }
     }
   }
@@ -964,8 +1041,17 @@ export function drawPainting(c, gallery, details, rect, opts) {
   drawBackdrop(c, gallery, x, y, w, h, seedText);
   for (const d of details) {
     const cx = x + d.x * w, cy = y + d.y * h;
-    drawAnchor(c, d.kind, cx, cy, d.size);
-    drawDetail(c, d, forgedSide, cx, cy, d.size);
+    if (!d.claimedBy) {
+      // Unfound details sit in a whisper of gallery light and a touch larger, so the
+      // remaining same-object changes stay findable at contact-sheet size — no marker,
+      // the hunt is still comparing the pair.
+      const halo = c.createRadialGradient(cx, cy, 4, cx, cy, 40 * d.size);
+      halo.addColorStop(0, "rgba(255,224,150,0.30)"); halo.addColorStop(1, "rgba(255,224,150,0)");
+      c.fillStyle = halo; c.fillRect(cx - 42 * d.size, cy - 42 * d.size, 84 * d.size, 84 * d.size);
+    }
+    const ds = d.claimedBy ? d.size : d.size * 1.07;
+    drawAnchor(c, d.kind, cx, cy, ds);
+    drawDetail(c, d, forgedSide, cx, cy, ds);
   }
   brushTexture(c, x, y, w, h, makeRandom(seedText + "|brush"), 34);
   drawModifier(c, gallery.modifier, x, y, w, h, time);
