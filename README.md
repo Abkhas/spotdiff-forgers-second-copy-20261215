@@ -10,7 +10,7 @@ Claim differences before she does: first to 8 of 14 wins the gallery, then the
 accusation finale shuffles the panels and three clue cards decide whether the gallery
 is sealed or flips to Vera. Lose 3 galleries and she burns the evidence.
 
-- Tiers: Obvious 10 / Subtle 40 / Masterstroke 100. Vera hunts Obvious first and
+- Tiers: Obvious 10 / Subtle 40 / Masterstroke 100, labelled +10/+40/+100 on claimed rings. Vera hunts Obvious first and
   speeds up as the remain counter drops.
 - Combo x2/x3, and a Wager (unlocks at ≥70% accuracy): next find pays double, a miss
   gives Vera a free claim. Blind clicking is strictly negative-EV — every wrong click
@@ -20,7 +20,7 @@ is sealed or flips to Vera. Lose 3 galleries and she burns the evidence.
   campaign grade.
 - Modifiers: Dim Wing, Crowd Hour, Restoration Scaffolding, Twin Signatures.
 - Every difference is the same object in both panels with one quiet change — a petal
-  fewer, a collar gone, a sail stripe polished away — hidden in dense drawn scenes
+  fewer, a collar gone, a sail stripe polished away — each seated in its scene surface (bird on a branch, hat on a figure, clock on its tower, gem in a shop window, lamp on the quay) amid dense drawn scenes
   (harbour town with lighthouse and reflections, portrait sitting, still life, market
   stalls, chart room) full of identical decoys, so the hunt is fair but never obvious.
 - Campaign map with burn meter, daily seed, free play, pause/restart, keyboard + mouse,

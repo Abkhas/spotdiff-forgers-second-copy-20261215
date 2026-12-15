@@ -775,6 +775,176 @@ function drawModifier(c, modifier, x, y, w, h, time) {
   }
 }
 
+// ---------- scene anchors: every forged detail sits IN the painting ----------
+// Drawn identically in both panels BEFORE the detail, so the only difference
+// stays the forged change itself — but the object now belongs to a surface:
+// bird on a branch, hat on a figure, clock on its tower, gem in a shop window.
+function drawAnchor(c, kind, cx, cy, s) {
+  c.save(); c.translate(cx, cy); c.scale(s, s); c.lineJoin = "round";
+  if (kind === "bird") {
+    ell(c, -30, 8, 17, 10, "#3a7a4f", -0.4); ell(c, 32, 2, 16, 9, "#2f6b45", 0.4);
+    ell(c, -18, 20, 13, 7, "#57a773", 0.3); ell(c, 22, 16, 12, 7, "#57a773", -0.3);
+    c.strokeStyle = "#6b4a2e"; c.lineWidth = 6; c.lineCap = "round";
+    c.beginPath(); c.moveTo(-44, 26); c.quadraticCurveTo(0, 13, 44, 8); c.stroke();
+    c.lineWidth = 3.5;
+    c.beginPath(); c.moveTo(-20, 20); c.quadraticCurveTo(-28, 8, -36, 4); c.stroke();
+    c.beginPath(); c.moveTo(18, 14); c.quadraticCurveTo(28, 4, 38, 0); c.stroke();
+  } else if (kind === "hat") {
+    poly(c, [[-26, 60], [26, 60], [15, 30], [-15, 30]], "#38618c"); // coat
+    poly(c, [[-8, 31], [8, 31], [0, 46]], "#fff6dd"); // shirt
+    line(c, 0, 36, 0, 58, "#274e6e", 3);
+    circle(c, -15, 36, 5, "#b03a5e"); circle(c, 15, 36, 5, "#b03a5e"); // buttons/shoulders
+    circle(c, 0, 20, 11.5, "#f2c49b"); // head under the brim
+    ell(c, -11, 22, 4, 8, "#5e3a2e"); ell(c, 11, 22, 4, 8, "#5e3a2e"); // hair
+    circle(c, -4, 20, 1.5, "#2e2233"); circle(c, 4, 20, 1.5, "#2e2233");
+    c.strokeStyle = "#a85e3a"; c.lineWidth = 2;
+    c.beginPath(); c.arc(0, 23, 4.5, Math.PI * 0.15, Math.PI * 0.85); c.stroke();
+    ell(c, 0, 32, 12, 4, "#d92b2b"); // scarf
+  } else if (kind === "fruit") {
+    ell(c, -20, -14, 20, 15, "#2f6b45"); ell(c, 20, -16, 19, 14, "#3a7a4f");
+    ell(c, 0, -24, 22, 14, "#57a773"); ell(c, -30, 2, 14, 11, "#3a7a4f");
+    ell(c, 30, 0, 14, 11, "#2f6b45");
+    circle(c, -27, -10, 5.5, "#f08a1e"); circle(c, 28, -18, 5.5, "#f08a1e");
+    circle(c, 18, -30, 5, "#f2a541");
+    poly(c, [[-28, 22], [28, 22], [21, 48], [-21, 48]], "#a8791f"); // market crate
+    c.strokeStyle = "#7a5a1e"; c.lineWidth = 2.5;
+    for (const yy of [30, 38, 46]) line(c, -26 + (yy - 22) * 0.27, yy, 26 - (yy - 22) * 0.27, yy, "#7a5a1e", 2.5);
+    circle(c, -16, 19, 9, "#f2a541"); circle(c, 16, 19, 9, "#e4572e");
+  } else if (kind === "clock") {
+    poly(c, [[-32, -2], [32, -2], [0, -38]], "#38618c"); // spire behind the dial
+    circle(c, 0, -38, 3.5, "#f2c14e");
+    c.fillStyle = "#e8d8b8"; c.fillRect(-24, -4, 48, 68); // tower body
+    c.strokeStyle = "#b89a6a"; c.lineWidth = 2; c.strokeRect(-24, -4, 48, 68);
+    for (const yy of [22, 36, 50]) line(c, -24, yy, 24, yy, "rgba(184,154,106,0.7)", 1.8);
+    c.fillStyle = "#5e4a2f"; // arched door
+    c.beginPath(); c.moveTo(-8, 64); c.lineTo(-8, 46); c.arc(0, 46, 8, Math.PI, 0); c.lineTo(8, 64); c.closePath(); c.fill();
+    circle(c, 4, 55, 1.8, "#f2c14e");
+    c.fillStyle = "#8a97a3"; c.fillRect(-40, 62, 80, 10); // quay plinth
+    c.strokeStyle = "#5e6b75"; c.lineWidth = 2; c.strokeRect(-40, 62, 80, 10);
+    ell(c, -32, 62, 13, 6, "#3a7a4f"); ell(c, 32, 62, 13, 6, "#57a773");
+  } else if (kind === "umbrella") {
+    for (const [rx, ry] of [[-34, -18], [-26, 2], [30, -14], [36, 6], [-38, 14], [24, -26]])
+      line(c, rx, ry, rx - 4, ry + 11, "rgba(56,97,140,0.55)", 2.2); // rain
+    poly(c, [[-12, 62], [26, 62], [18, 34], [-4, 34]], "#b03a5e"); // coat
+    line(c, 2, 40, 2, 60, "#8a2a4a", 3);
+    circle(c, 7, 25, 9.5, "#f2c49b"); // head sheltered under canopy
+    ell(c, 7, 17, 9.5, 4.5, "#4a2e3a");
+    circle(c, 4, 25, 1.4, "#2e2233"); circle(c, 10, 25, 1.4, "#2e2233");
+    line(c, 14, 40, 2, 15, "#b03a5e", 6); // arm up to the handle
+    circle(c, 1, 14, 3.5, "#f2c49b");
+    ell(c, 7, 34, 10, 3.5, "#f2c14e");
+    ell(c, 0, 64, 26, 4, "rgba(56,97,140,0.35)"); // puddle
+  } else if (kind === "gem") {
+    c.fillStyle = "#274e4a"; rr(c, -30, -34, 60, 72, 8); c.fill(); // shop window frame
+    c.fillStyle = "#fdf3d8"; rr(c, -25, -29, 50, 62, 6); c.fill();
+    for (let i = 0; i < 5; i++) { // striped awning
+      c.fillStyle = i % 2 ? "#fff6dd" : "#c9184a";
+      poly(c, [[-30 + i * 12, -34], [-18 + i * 12, -34], [-15 + i * 12, -24], [-27 + i * 12, -24]], c.fillStyle);
+    }
+    line(c, -25, -12, 25, -12, "rgba(39,78,74,0.35)", 2);
+    poly(c, [[-19, 20], [19, 20], [13, 32], [-13, 32]], "#6b2e5e"); // velvet cushion
+    c.fillStyle = "#8a5a1e"; c.fillRect(-4, 32, 8, 6);
+    ell(c, 0, 39, 16, 3.5, "#8a5a1e");
+    star(c, -18, -18, 4, "#f2c14e", 4); star(c, 19, -4, 3.5, "#f2c14e", 4);
+    c.fillStyle = "#8a97a3"; c.fillRect(-38, 38, 76, 10); // shopfront step / quay
+    c.strokeStyle = "#5e6b75"; c.lineWidth = 2; c.strokeRect(-38, 38, 76, 10);
+  } else if (kind === "lamp") {
+    c.fillStyle = "#8a97a3"; c.fillRect(-36, 21, 72, 13); // stone quay
+    c.strokeStyle = "#5e6b75"; c.lineWidth = 2; c.strokeRect(-36, 21, 72, 13);
+    for (const xx of [-18, 0, 18]) line(c, xx, 21, xx, 34, "#5e6b75", 2);
+    c.fillStyle = "#33424a"; c.fillRect(24, 12, 7, 10); ell(c, 27.5, 12, 5, 3, "#33424a"); // bollard
+    c.strokeStyle = "rgba(255,183,3,0.75)"; c.lineWidth = 3; // reflection in harbour water
+    for (const [yy, ww] of [[40, 10], [47, 7], [53, 4]]) line(c, -ww, yy, ww, yy, "rgba(255,183,3,0.75)", 3);
+    c.strokeStyle = "rgba(255,255,255,0.7)"; c.lineWidth = 2.2;
+    for (const xx of [-30, 22]) { c.beginPath(); c.arc(xx, 44, 8, Math.PI * 0.1, Math.PI * 0.9); c.stroke(); }
+  } else if (kind === "star") {
+    poly(c, [[-40, 52], [40, 52], [0, 8]], "#38618c"); // rooftop spire it crowns
+    c.strokeStyle = "rgba(255,255,255,0.35)"; c.lineWidth = 2;
+    for (const t of [0.35, 0.6, 0.85]) line(c, -40 * t, 52 - 44 * (1 - t), 40 * t, 52 - 44 * (1 - t), "rgba(255,255,255,0.35)", 2);
+    c.fillStyle = "#b04a3a"; c.fillRect(24, 30, 11, 22); c.fillRect(22, 26, 15, 6); // chimney
+    line(c, 0, 14, 0, 2, "#5e4a2f", 3.5); // weathervane rod
+    cloud(c, -30, -16, 0.55); cloud(c, 32, -22, 0.45);
+  } else if (kind === "flower") {
+    c.fillStyle = "#f3d3c0"; rr(c, -38, -34, 76, 82, 3); c.fill(); // cottage wall
+    c.strokeStyle = "rgba(201,111,74,0.45)"; c.lineWidth = 2;
+    for (const yy of [-18, 0, 18, 36]) line(c, -38, yy, 38, yy, "rgba(201,111,74,0.45)", 2);
+    poly(c, [[-17, 19], [17, 19], [12, 46], [-12, 46]], "#c96f4a"); // terracotta pot
+    c.fillStyle = "#a85a38"; c.fillRect(-19, 15, 38, 8);
+    line(c, -14, 33, 14, 33, "rgba(255,246,221,0.6)", 2.5);
+    ell(c, -22, 12, 9, 5, "#3a7a4f", -0.5); ell(c, 22, 12, 9, 5, "#57a773", 0.5);
+    circle(c, -26, 4, 5, "#e86aa8"); circle(c, 27, 2, 5, "#f2c14e");
+    c.fillStyle = "#8a5a2b"; c.fillRect(-36, 47, 72, 6); // windowsill
+  } else if (kind === "ribbon") {
+    c.fillStyle = "#1b9e8f"; rr(c, -27, 9, 54, 40, 3); c.fill(); // gift box under the bow
+    c.fillStyle = "#14857a"; rr(c, -30, 4, 60, 11, 3); c.fill();
+    c.fillStyle = "#f2c14e"; c.fillRect(-4, 4, 8, 45);
+    c.strokeStyle = "rgba(255,255,255,0.5)"; c.lineWidth = 2;
+    for (const [dx, dy] of [[-18, 24], [16, 30], [-14, 40], [19, 18]]) star(c, dx, dy, 3.5, "rgba(255,255,255,0.65)", 4);
+    c.fillStyle = "#8a5a2b"; c.fillRect(-40, 49, 80, 6); // table the gift sits on
+    c.fillRect(-34, 55, 6, 14); c.fillRect(28, 55, 6, 14);
+  } else if (kind === "key") {
+    poly(c, [[-42, -30], [42, -30], [0, -52]], "#b04a3a"); // house roof over the door
+    c.fillStyle = "#f6e3c0"; c.fillRect(-38, -30, 76, 84); // house wall
+    c.fillStyle = "#38618c"; rr(c, -27, -34, 54, 82, 4); c.fill(); // painted door
+    c.strokeStyle = "rgba(255,255,255,0.35)"; c.lineWidth = 2.5;
+    rr(c, -20, -27, 40, 30, 3); c.stroke(); rr(c, -20, 12, 40, 29, 3); c.stroke();
+    line(c, -27, -34, -27, 48, "#274e6e", 3);
+    circle(c, 19, 6, 4.5, "#f2c14e"); // knob
+    c.strokeStyle = "#d9a441"; c.lineWidth = 3; // hook the key hangs from
+    c.beginPath(); c.arc(0, -25, 6, Math.PI * 0.9, Math.PI * 2.1); c.stroke();
+  } else if (kind === "cat") {
+    poly(c, [[-44, 52], [44, 52], [30, 19], [-30, 19]], "#b04a3a"); // rooftop under its paws
+    c.strokeStyle = "rgba(255,246,221,0.55)"; c.lineWidth = 2.2;
+    for (const yy of [28, 38, 48]) line(c, -40 + (yy - 19) * 0.12, yy, 40 - (yy - 19) * 0.12, yy, "rgba(255,246,221,0.55)", 2.2);
+    c.fillStyle = "#8a5a2b"; c.fillRect(-40, 2, 12, 24); c.fillRect(-42, -2, 16, 6); // chimney
+    circle(c, 34, -14, 9, "#f7d774"); // moonlit sky corner
+    ell(c, 34, -14, 12, 4, "rgba(255,252,240,0.8)");
+  } else if (kind === "boat") {
+    c.strokeStyle = "rgba(255,255,255,0.85)"; c.lineWidth = 2.6; // harbour waves at the hull
+    for (const [xx, yy, r] of [[-26, 26, 11], [2, 30, 13], [28, 25, 10], [-12, 40, 12], [18, 41, 11]]) {
+      c.beginPath(); c.arc(xx, yy, r, Math.PI * 0.08, Math.PI * 0.92); c.stroke();
+    }
+    poly(c, [[-14, 34], [14, 34], [0, 50]], "rgba(255,255,255,0.28)"); // sail reflection
+    ell(c, -38, 18, 12, 5, "#3a7a4f"); ell(c, 40, 14, 11, 5, "#57a773"); // shore tufts
+  } else if (kind === "moon") {
+    cloud(c, -6, 24, 0.95); cloud(c, 26, 12, 0.6);
+    poly(c, [[-46, 56], [-14, 56], [-30, 34]], "#4a3a5e"); // rooftops below
+    poly(c, [[8, 56], [46, 56], [27, 38]], "#5e4a6e");
+    c.fillStyle = "#f2c14e"; c.fillRect(-34, 46, 5, 6); c.fillRect(24, 48, 5, 6);
+    star(c, -30, -18, 4, "#f7d774", 4); star(c, 28, -26, 3.5, "#f7d774", 4);
+  } else if (kind === "flag") {
+    poly(c, [[-42, 44], [42, 44], [0, 14]], "#9c4a2f"); // roof the pole stands on
+    c.fillStyle = "#f6e3c0"; c.fillRect(-32, 44, 64, 20);
+    c.fillStyle = "#38618c"; c.fillRect(-22, 49, 10, 12); c.fillRect(12, 49, 10, 12);
+    line(c, -14, 20, -14, 34, "#6b4a2e", 4);
+    cloud(c, 30, -22, 0.5);
+  } else if (kind === "window") {
+    c.fillStyle = "#d98e6a"; rr(c, -36, -32, 72, 76, 3); c.fill(); // brick wall
+    c.strokeStyle = "rgba(255,246,221,0.5)"; c.lineWidth = 1.8;
+    for (const yy of [-20, -4, 12, 28]) line(c, -36, yy, 36, yy, "rgba(255,246,221,0.5)", 1.8);
+    c.fillStyle = "#2e6b7a"; c.fillRect(-35, -24, 15, 46); c.fillRect(20, -24, 15, 46); // shutters
+    c.strokeStyle = "rgba(255,255,255,0.45)"; c.lineWidth = 2;
+    for (const yy of [-14, -4, 6, 16]) { line(c, -34, yy, -21, yy, "rgba(255,255,255,0.45)", 2); line(c, 21, yy, 34, yy, "rgba(255,255,255,0.45)", 2); }
+    ell(c, -26, 40, 13, 7, "#3a7a4f"); ell(c, 26, 40, 13, 7, "#57a773");
+  } else if (kind === "candle") {
+    c.fillStyle = "#efe0b8"; rr(c, -34, -36, 68, 62, 30); c.fill(); // arched alcove
+    c.strokeStyle = "#c9a86a"; c.lineWidth = 3; rr(c, -34, -36, 68, 62, 30); c.stroke();
+    c.fillStyle = "#8a5a2b"; c.fillRect(-38, 23, 76, 7); // table top
+    c.fillRect(-32, 30, 6, 22); c.fillRect(26, 30, 6, 22);
+    c.fillStyle = "#b03a7a"; c.fillRect(16, 14, 20, 9); // book stack beside it
+    c.fillStyle = "#38618c"; c.fillRect(19, 6, 16, 8);
+    c.fillStyle = "#fff6dd"; c.fillRect(21, 8, 12, 4);
+  } else if (kind === "leaf") {
+    ell(c, -24, -16, 20, 14, "#2f6b45"); ell(c, 24, -18, 19, 13, "#3a7a4f");
+    ell(c, -30, 8, 15, 11, "#57a773"); ell(c, 30, 6, 15, 11, "#2f6b45");
+    c.strokeStyle = "#6b4a2e"; c.lineWidth = 5; c.lineCap = "round";
+    c.beginPath(); c.moveTo(-42, 30); c.quadraticCurveTo(-6, 8, 30, -26); c.stroke();
+    ell(c, -26, -2, 10, 5, "#57a773", -0.6); ell(c, 20, 14, 10, 5, "#3a9c4f", 0.6);
+    circle(c, -34, 16, 5, "#e4572e"); circle(c, 34, -8, 5, "#f08a1e");
+  }
+  c.restore();
+}
+
 // Draw one framed painting. forgedSide=true draws Vera's second copy (altered details).
 export function drawPainting(c, gallery, details, rect, opts) {
   const { forgedSide, seedText, time = 0, showRings = true, pulseId = -1, elapsed = 99 } = opts;
@@ -794,13 +964,20 @@ export function drawPainting(c, gallery, details, rect, opts) {
   drawBackdrop(c, gallery, x, y, w, h, seedText);
   for (const d of details) {
     const cx = x + d.x * w, cy = y + d.y * h;
-    ell(c, cx, cy + 19 * d.size, 17 * d.size, 4.5 * d.size, "rgba(46,34,51,0.18)");
+    drawAnchor(c, d.kind, cx, cy, d.size);
     drawDetail(c, d, forgedSide, cx, cy, d.size);
   }
   brushTexture(c, x, y, w, h, makeRandom(seedText + "|brush"), 34);
   drawModifier(c, gallery.modifier, x, y, w, h, time);
   c.restore();
   if (!showRings) return;
+  const tierPoints = { obvious: 10, subtle: 40, master: 100 };
+  const pillIds = new Set();
+  for (const tier of Object.keys(tierPoints)) {
+    const claimed = details.filter((d) => d.claimedBy && d.tier === tier);
+    const pick = claimed.find((d) => !["hat", "umbrella", "cat"].includes(d.kind)) || claimed[0];
+    if (pick) pillIds.add(pick.id);
+  }
   for (const d of details) {
     if (!d.claimedBy) continue;
     const cx = x + d.x * w, cy = y + d.y * h;
@@ -818,6 +995,15 @@ export function drawPainting(c, gallery, details, rect, opts) {
     c.fillStyle = "#ffffff"; c.font = "900 14px Georgia, serif";
     c.textAlign = "center"; c.textBaseline = "middle";
     c.fillText(String(d.claimOrder), cx + 24, cy - 23);
+    // tier pill on the first claimed ring of each tier: +10 / +40 / +100
+    if (pillIds.has(d.id)) {
+      const label = "+" + (tierPoints[d.tier] || 10);
+      c.fillStyle = "#fff8e6"; rr(c, cx - 20, cy + 21, 40, 18, 9); c.fill();
+      c.strokeStyle = mine ? "#0e7c86" : "#d92b2b"; c.lineWidth = 2.5;
+      rr(c, cx - 20, cy + 21, 40, 18, 9); c.stroke();
+      c.fillStyle = "#3a2440"; c.font = "900 13px Georgia, serif";
+      c.fillText(label, cx, cy + 30.5);
+    }
     c.textAlign = "left"; c.textBaseline = "alphabetic";
   }
   if (pulseId >= 0) {
