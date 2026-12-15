@@ -2,27 +2,28 @@
 import { DETAILS_PER_GALLERY, TIERS } from "./config-galleries.js";
 import { makeRandom } from "./seeded-random.js";
 
-// Each kind is drawn by painting-scenes.js in an original and a forged form. The clue text
+// Each kind is drawn by painting-scenes.js as the SAME object in both panels; Vera's
+// copy quietly loses or moves one part (a petal, a stripe, a collar). The clue text
 // names the original trait, which is what the accusation finale asks the player to trust.
 export const DETAIL_KINDS = [
-  { kind: "moon", original: "a gold crescent moon", forged: "a silver full moon" },
-  { kind: "star", original: "a five-point gold star", forged: "a teal diamond star" },
-  { kind: "flower", original: "a pink five-petal flower", forged: "a blue three-petal flower" },
-  { kind: "flag", original: "a red triangular flag", forged: "a teal rectangular flag" },
-  { kind: "lamp", original: "a lit amber lamp", forged: "an unlit grey lamp" },
-  { kind: "bird", original: "a bird flying left", forged: "a bird flying right" },
-  { kind: "fruit", original: "a round orange fruit", forged: "a striped green fruit" },
-  { kind: "window", original: "a window with cross panes", forged: "a window with one pane" },
-  { kind: "hat", original: "a tall plum hat", forged: "a flat teal cap" },
-  { kind: "key", original: "a brass key pointing up", forged: "a silver key pointing down" },
-  { kind: "boat", original: "a boat with a white sail", forged: "a boat with a red sail" },
-  { kind: "clock", original: "a clock showing noon", forged: "a clock showing six" },
-  { kind: "cat", original: "a black cat sitting", forged: "a white cat standing" },
-  { kind: "umbrella", original: "a striped umbrella open", forged: "a plain umbrella closed" },
-  { kind: "candle", original: "a candle with a tall flame", forged: "a candle snuffed out" },
-  { kind: "gem", original: "a cut ruby gem", forged: "a round sapphire gem" },
-  { kind: "ribbon", original: "a bow ribbon", forged: "a straight ribbon" },
-  { kind: "leaf", original: "a green oak leaf", forged: "a gold maple leaf" },
+  { kind: "moon", original: "a gold crescent with a companion star", forged: "the same crescent, its star gone" },
+  { kind: "star", original: "a gold star with a ruby centre", forged: "the same star, centre plain" },
+  { kind: "flower", original: "a pink flower with five petals", forged: "the same flower, four petals" },
+  { kind: "flag", original: "a red flag with a white stripe", forged: "the same flag, stripe gone" },
+  { kind: "lamp", original: "a lamp lit amber with a halo", forged: "the same lamp unlit" },
+  { kind: "bird", original: "a blue bird with three wing feathers", forged: "the same bird, two feathers" },
+  { kind: "fruit", original: "an orange with its leaf on", forged: "the same orange, leaf gone" },
+  { kind: "window", original: "a window with cross panes", forged: "the same window, mullion gone" },
+  { kind: "hat", original: "a plum top hat with a gold band", forged: "the same hat, band gone" },
+  { kind: "key", original: "a brass key with two teeth", forged: "the same key, one tooth" },
+  { kind: "boat", original: "a boat whose white sail bears a red stripe", forged: "the same boat, stripe gone" },
+  { kind: "clock", original: "a clock with its minute hand past the hour", forged: "the same clock, minute hand mirrored" },
+  { kind: "cat", original: "a black cat wearing a red collar and bell", forged: "the same cat, collar gone" },
+  { kind: "umbrella", original: "a red-and-white striped umbrella", forged: "the same umbrella, one panel repainted red" },
+  { kind: "candle", original: "a candle with a tall flame", forged: "the same candle snuffed to a wisp" },
+  { kind: "gem", original: "a ruby cut with bright facet lines", forged: "the same ruby, facets polished away" },
+  { kind: "ribbon", original: "a pink bow with two equal loops", forged: "the same bow, one loop tied smaller" },
+  { kind: "leaf", original: "a green leaf with its veins drawn", forged: "the same leaf, veins gone" },
 ];
 
 // Spread slots: a jittered 5x3 lattice minus one cell, so details cover the whole canvas
@@ -34,7 +35,8 @@ function spreadSlots(rng) {
   const chosen = rng.shuffle(cells).slice(0, DETAILS_PER_GALLERY);
   return chosen.map((c) => ({
     x: 0.09 + c.col * 0.205 + rng.range(-0.028, 0.028),
-    y: 0.14 + c.row * 0.34 + rng.range(-0.05, 0.05),
+    // Top row starts low enough that claim chips clear the frame plaque.
+    y: 0.175 + c.row * 0.33 + rng.range(-0.03, 0.03),
   }));
 }
 

@@ -9,9 +9,11 @@ function claimInOrder(race, plan) {
     const d = order[i];
     d.claimedBy = who;
     d.claimOrder = race.claimCounter + 1;
+    d.claimedAt = i * 0.9; // settled rings for the camera; the last is mid-pop
     race.claimCounter++;
     if (who === "you") race.youScore++; else race.veraScore++;
   });
+  race.elapsed = plan.length * 0.9 - 0.55;
 }
 
 export function shotState(name, seedText) {

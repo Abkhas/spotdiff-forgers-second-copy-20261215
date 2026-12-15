@@ -63,6 +63,7 @@ export function comboMultiplier(race) {
 function claim(c, race, detail, who) {
   detail.claimedBy = who;
   detail.claimOrder = ++race.claimCounter;
+  detail.claimedAt = race.elapsed; // renderer pops the fresh ring, then it settles
   if (who === "you") race.youScore++; else race.veraScore++;
 }
 
@@ -145,6 +146,7 @@ export function useTool(c, toolId) {
   if (toolId === "freeze") {
     race.freezeLeft = 8;
     race.flash = `FREEZE −${tool.price}: Vera paused 8s. Campaign grade drops.`;
+    sfx.freeze();
   } else if (toolId === "magnifier") {
     const open = race.details.filter((d) => !d.claimedBy);
     const target = open.sort((a, b) => tierOf(b.tier).points - tierOf(a.tier).points)[0];
@@ -159,7 +161,7 @@ export function useTool(c, toolId) {
     race.flash = race.clueText;
   }
   race.flashLeft = 3;
-  sfx.tool();
+  if (toolId !== "freeze") sfx.tool();
   return "tool";
 }
 
@@ -172,6 +174,12 @@ export function tickRace(c, dt) {
   if (race.pulseLeft > 0) { race.pulseLeft -= dt; if (race.pulseLeft <= 0) race.pulseId = -1; }
   if (race.freezeLeft > 0) { race.freezeLeft -= dt; return; }
   race.veraTimer -= dt;
+  // Audible countdown in Vera's last three seconds — pressure you can hear.
+  const whole = Math.ceil(race.veraTimer);
+  if (whole <= 3 && whole >= 1 && race.lastTickSecond !== whole) {
+    race.lastTickSecond = whole;
+    sfx.tick();
+  }
   if (race.veraTimer <= 0) {
     const target = veraNextClaim(race.details);
     if (target) {

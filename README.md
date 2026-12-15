@@ -19,8 +19,13 @@ is sealed or flips to Vera. Lose 3 galleries and she burns the evidence.
 - Evidence tools: Freeze Vera −150, Magnifier −75, Clue card −200; each lowers the
   campaign grade.
 - Modifiers: Dim Wing, Crowd Hour, Restoration Scaffolding, Twin Signatures.
+- Every difference is the same object in both panels with one quiet change — a petal
+  fewer, a collar gone, a sail stripe polished away — hidden in dense drawn scenes
+  (harbour town with lighthouse and reflections, portrait sitting, still life, market
+  stalls, chart room) full of identical decoys, so the hunt is fair but never obvious.
 - Campaign map with burn meter, daily seed, free play, pause/restart, keyboard + mouse,
-  WebAudio cues, fully offline static files under `game/`.
+  WebAudio cues (brush, coin, torn canvas, Vera's countdown tick), fully offline
+  static files under `game/`.
 
 Play: serve `game/` with any static server and open `index.html`.
 Screenshots: `?shot=cover|map|late|finale&seed=1` renders seeded states.
