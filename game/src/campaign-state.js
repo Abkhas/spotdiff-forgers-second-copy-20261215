@@ -42,6 +42,7 @@ export function startGallery(c, index) {
     wagerArmed: false, freezeLeft: 0, lockLeft: 0,
     veraTimer: 0, veraInterval: 0, pulseId: -1, pulseLeft: 0,
     clueText: "", flash: "", flashLeft: 0, elapsed: 0,
+    galleryTimeTotal: 90, galleryTimeLeft: 90, toast: "", toastLeft: 0, toastKind: "you",
     cursor: { x: 0.5, y: 0.5, side: 0 },
   };
   c.race.veraInterval = veraIntervalSeconds(c.race);
@@ -106,6 +107,8 @@ export function playerClick(c, nx, ny) {
     claim(c, race, best, "you");
     race.flash = `${tierOf(best.tier).label} +${gained}${race.wagerArmed ? " WAGER PAID" : ""} — ${best.original} vs ${best.forged}`;
     race.flashLeft = 2.2;
+    race.toast = `+${gained} ${tierOf(best.tier).label.toUpperCase()} — VERA ${Math.max(0, Math.ceil(race.veraTimer))}s BEHIND`;
+    race.toastLeft = 2.2; race.toastKind = "you";
     race.wagerArmed = false;
     race.pulseId = -1;
     sfx.claim(comboMultiplier(race));
@@ -170,6 +173,15 @@ export function tickRace(c, dt) {
   if (!race || c.screen !== "race" || c.paused) return;
   race.elapsed += dt;
   if (race.flashLeft > 0) race.flashLeft -= dt;
+  if (race.toastLeft > 0) race.toastLeft -= dt;
+  // The gallery clock never pauses — Freeze stops Vera, not the museum closing.
+  race.galleryTimeLeft -= dt;
+  if (race.galleryTimeLeft <= 0) {
+    race.galleryTimeLeft = 0;
+    race.flash = "The gallery closes — accusation decides it.";
+    finishRace(c, race);
+    return;
+  }
   if (race.lockLeft > 0) race.lockLeft -= dt;
   if (race.pulseLeft > 0) { race.pulseLeft -= dt; if (race.pulseLeft <= 0) race.pulseId = -1; }
   if (race.freezeLeft > 0) { race.freezeLeft -= dt; return; }
@@ -186,6 +198,8 @@ export function tickRace(c, dt) {
       claim(c, race, target, "vera");
       race.flash = `Vera claims a ${tierOf(target.tier).label}. ${veraTaunt(race)}`;
       race.flashLeft = 2.2;
+      race.toast = `VERA CLAIMS +${tierOf(target.tier).points} ${tierOf(target.tier).label.toUpperCase()} — ${veraTaunt(race)}`;
+      race.toastLeft = 2.2; race.toastKind = "vera";
       sfx.vera();
     }
     race.veraInterval = veraIntervalSeconds(race);

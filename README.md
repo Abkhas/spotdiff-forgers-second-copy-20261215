@@ -12,7 +12,9 @@ is sealed or flips to Vera. Lose 3 galleries and she burns the evidence.
 
 - Tiers: Obvious 10 / Subtle 40 / Masterstroke 100, labelled +10/+40/+100 on claimed rings. Vera hunts Obvious first and
   speeds up as the remain counter drops.
-- Combo x2/x3, and a Wager (unlocks at ≥70% accuracy): next find pays double, a miss
+- A 90-second gallery clock drains beside Vera's claim clock — Freeze stops Vera, not the
+  closing; claim toasts pop the points and her deficit, and found-pips track all 14 details
+  in tier colours. Combo x2/x3, and a Wager (unlocks at ≥70% accuracy): next find pays double, a miss
   gives Vera a free claim. Blind clicking is strictly negative-EV — every wrong click
   resets the combo, locks you out 3s, and Vera auto-claims the easiest detail; 3 wrong
   and she claims faster.
