@@ -1,0 +1,26 @@
+# The Forger's Second Copy — 16 Galleries, 224 Forged Details, Out-Claim Vera 8–6 or She Burns the Evidence
+
+[![make.fun](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/competitions/best-spot-the-difference-game-20261215-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Abkhas/spotdiff-forgers-second-copy-20261215/rank.svg)](https://make.fun/competitions/best-spot-the-difference-game-20261215-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Abkhas/spotdiff-forgers-second-copy-20261215/reward.svg)](https://make.fun/competitions/best-spot-the-difference-game-20261215-0400)
+
+A head-to-head spot-the-difference race. Vera the Forger has hung a second copy beside
+every original in 16 museum galleries — 14 forged details per gallery, 224 in all.
+Claim differences before she does: first to 8 of 14 wins the gallery, then the
+accusation finale shuffles the panels and three clue cards decide whether the gallery
+is sealed or flips to Vera. Lose 3 galleries and she burns the evidence.
+
+- Tiers: Obvious 10 / Subtle 40 / Masterstroke 100. Vera hunts Obvious first and
+  speeds up as the remain counter drops.
+- Combo x2/x3, and a Wager (unlocks at ≥70% accuracy): next find pays double, a miss
+  gives Vera a free claim. Blind clicking is strictly negative-EV — every wrong click
+  resets the combo, locks you out 3s, and Vera auto-claims the easiest detail; 3 wrong
+  and she claims faster.
+- Evidence tools: Freeze Vera −150, Magnifier −75, Clue card −200; each lowers the
+  campaign grade.
+- Modifiers: Dim Wing, Crowd Hour, Restoration Scaffolding, Twin Signatures.
+- Campaign map with burn meter, daily seed, free play, pause/restart, keyboard + mouse,
+  WebAudio cues, fully offline static files under `game/`.
+
+Play: serve `game/` with any static server and open `index.html`.
+Screenshots: `?shot=cover|map|late|finale&seed=1` renders seeded states.
